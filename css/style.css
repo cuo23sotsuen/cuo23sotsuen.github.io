@@ -5,8 +5,10 @@
 :root {
 	--bg: #faf7f2;          /* ページ背景(生成り) */
 	--ink: #33302c;         /* 基本の文字色 */
-	--navy: #40607a;        /* メインカラー(水彩になじむ、くすんだ青) */
-	--gold: #b58e3e;        /* アクセント(金) */
+	--navy: #40607a;        /* 塗りの面用(表の見出し・メニューボタン) */
+	--gold: #b58e3e;        /* アクセント(金):線・装飾用 */
+	--gold-text: #8a6a24;   /* 金の文字用(読みやすいよう濃いめ) */
+	--on-image: #5a4022;    /* 水彩背景の上(帯・フッター)の文字色(こげ茶)。黒に戻すなら var(--ink) */
 	--sakura: #e8b4bc;      /* さしいろ(桜) */
 	--line: #ddd5c8;        /* 罫線 */
 	--serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
@@ -28,12 +30,12 @@ body {
 
 img { max-width: 100%; height: auto; display: block; }
 ul { list-style: none; }
-a { color: var(--navy); }
+a { color: var(--gold-text); }
 
 small { font-size: 0.75em; color: #8a8378; }
 
 .text-link {
-	color: var(--gold);
+	color: var(--gold-text);
 	text-decoration: none;
 	border-bottom: 1px solid currentColor;
 	transition: opacity 0.2s;
@@ -68,7 +70,7 @@ small { font-size: 0.75em; color: #8a8378; }
 	font-size: 1.05rem;
 	font-weight: 600;
 	text-decoration: none;
-	color: var(--navy);
+	color: var(--ink);
 	letter-spacing: 0.12em;
 }
 
@@ -88,7 +90,6 @@ small { font-size: 0.75em; color: #8a8378; }
 
 .navbar a:hover,
 .navbar a.current {
-	color: var(--navy);
 	border-bottom-color: var(--gold);
 }
 
@@ -107,7 +108,7 @@ small { font-size: 0.75em; color: #8a8378; }
 	background:
 		linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)),
 		url("../img/hero-bg.jpg") center / cover no-repeat;
-	color: var(--ink);
+	color: var(--on-image);
 	text-align: center;
 	padding: 56px 24px 48px;
 	border-bottom: 1px solid var(--line);
@@ -117,7 +118,6 @@ small { font-size: 0.75em; color: #8a8378; }
 	font-size: clamp(1.25rem, 3.6vw, 1.7rem);
 	letter-spacing: 0.3em;
 	text-indent: 0.3em;
-	color: #4d4842;
 	margin-bottom: 0.3em;
 }
 
@@ -140,7 +140,6 @@ small { font-size: 0.75em; color: #8a8378; }
 .hero-date .num {
 	font-family: var(--latin);
 	font-size: 1.35em;
-	color: #8a6a24;
 	padding: 0 0.08em;
 }
 
@@ -150,7 +149,6 @@ small { font-size: 0.75em; color: #8a8378; }
 	margin-top: 0.4em;
 	font-size: clamp(1rem, 2.5vw, 1.2rem);
 	letter-spacing: 0.2em;
-	color: #4d4842;
 }
 
 /* 下層ページの小さいヒーロー(背景は .hero と共通) */
@@ -177,7 +175,7 @@ main {
 	font-size: 1.5rem;
 	font-weight: 500;
 	letter-spacing: 0.15em;
-	color: var(--navy);
+	color: var(--ink);
 	padding-bottom: 0.4em;
 	border-bottom: 1px solid var(--line);
 	position: relative;
@@ -209,7 +207,7 @@ main {
 .info-list dt {
 	font-size: 0.85rem;
 	letter-spacing: 0.25em;
-	color: var(--gold);
+	color: var(--gold-text);
 	margin-top: 1.2em;
 }
 
@@ -271,7 +269,7 @@ main {
 
 .update-list time {
 	font-family: var(--latin);
-	color: var(--gold);
+	color: var(--gold-text);
 	white-space: nowrap;
 	letter-spacing: 0.08em;
 }
@@ -311,7 +309,7 @@ main {
 .solo-table tr.break td {
 	text-align: center;
 	background: #faf7ef;
-	color: var(--gold);
+	color: var(--gold-text);
 	font-size: 0.85rem;
 	letter-spacing: 0.3em;
 	padding: 0.5em 1.2em;
@@ -328,12 +326,12 @@ main {
 .composer {
 	font-size: 0.9rem;
 	letter-spacing: 0.25em;
-	color: var(--gold);
+	color: var(--gold-text);
 }
 
 .piece-title {
 	font-size: clamp(1.15rem, 3vw, 1.45rem);
-	color: var(--navy);
+	color: var(--ink);
 	margin: 0.5em 0 0.8em;
 	line-height: 1.7;
 }
@@ -359,7 +357,7 @@ main {
 	text-align: center;
 	font-size: 0.85rem;
 	letter-spacing: 0.25em;
-	color: var(--gold);
+	color: var(--gold-text);
 	margin-bottom: 0.6em;
 }
 
@@ -379,7 +377,7 @@ main {
 	border-radius: 999px;
 	padding: 0.65em 1.6em;
 	text-decoration: none;
-	color: var(--navy);
+	color: var(--ink);
 	letter-spacing: 0.05em;
 	transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -419,14 +417,12 @@ main {
 	background:
 		linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
 		url("../img/hero-bg.jpg") center bottom / cover no-repeat;
-	color: var(--ink);
+	color: var(--on-image);
 	text-align: center;
 	padding: 40px 24px;
 	font-size: 0.9rem;
 	border-top: 1px solid var(--line);
 }
-
-.site-footer .text-link { color: #8a6a24; }
 
 .footer-sns { margin-bottom: 0.6em; }
 .footer-sns .sep { margin: 0 0.8em; color: #8a8378; }
@@ -436,7 +432,6 @@ main {
 	font-family: var(--latin);
 	letter-spacing: 0.15em;
 	font-size: 0.8rem;
-	color: #8a8378;
 }
 
 /* =========================================================
