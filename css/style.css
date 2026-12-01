@@ -5,8 +5,7 @@
 :root {
 	--bg: #faf7f2;          /* ページ背景(生成り) */
 	--ink: #33302c;         /* 基本の文字色 */
-	--navy: #1f3a5f;        /* メインカラー(紺) */
-	--navy-deep: #16294a;   /* 濃い紺(フッター背景) */
+	--navy: #40607a;        /* メインカラー(水彩になじむ、くすんだ青) */
 	--gold: #b58e3e;        /* アクセント(金) */
 	--sakura: #e8b4bc;      /* さしいろ(桜) */
 	--line: #ddd5c8;        /* 罫線 */
@@ -108,7 +107,7 @@ small { font-size: 0.75em; color: #8a8378; }
 	background:
 		linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)),
 		url("../img/hero-bg.jpg") center / cover no-repeat;
-	color: var(--navy-deep);
+	color: var(--ink);
 	text-align: center;
 	padding: 56px 24px 48px;
 	border-bottom: 1px solid var(--line);
@@ -118,7 +117,7 @@ small { font-size: 0.75em; color: #8a8378; }
 	font-size: clamp(1.25rem, 3.6vw, 1.7rem);
 	letter-spacing: 0.3em;
 	text-indent: 0.3em;
-	color: var(--navy);
+	color: #4d4842;
 	margin-bottom: 0.3em;
 }
 
@@ -151,7 +150,7 @@ small { font-size: 0.75em; color: #8a8378; }
 	margin-top: 0.4em;
 	font-size: clamp(1rem, 2.5vw, 1.2rem);
 	letter-spacing: 0.2em;
-	color: var(--navy);
+	color: #4d4842;
 }
 
 /* 下層ページの小さいヒーロー(背景は .hero と共通) */
@@ -415,25 +414,29 @@ main {
 /* =========================
    フッター
    ========================= */
+/* 上の帯と同じ水彩画像を薄く敷く */
 .site-footer {
-	background: var(--navy-deep);
-	color: #cfc8ba;
+	background:
+		linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
+		url("../img/hero-bg.jpg") center bottom / cover no-repeat;
+	color: var(--ink);
 	text-align: center;
 	padding: 40px 24px;
 	font-size: 0.9rem;
+	border-top: 1px solid var(--line);
 }
 
-.site-footer .text-link { color: #f0dfb8; }
+.site-footer .text-link { color: #8a6a24; }
 
 .footer-sns { margin-bottom: 0.6em; }
-.footer-sns .sep { margin: 0 0.8em; color: #8d94a8; }
+.footer-sns .sep { margin: 0 0.8em; color: #8a8378; }
 
 .copyright {
 	margin-top: 1em;
 	font-family: var(--latin);
 	letter-spacing: 0.15em;
 	font-size: 0.8rem;
-	color: #8d94a8;
+	color: #8a8378;
 }
 
 /* =========================================================
