@@ -6,7 +6,7 @@
 	--bg: #faf7f2;          /* ページ背景(生成り) */
 	--ink: #33302c;         /* 基本の文字色 */
 	--navy: #1f3a5f;        /* メインカラー(紺) */
-	--navy-deep: #16294a;   /* 濃い紺(ヒーロー背景) */
+	--navy-deep: #16294a;   /* 濃い紺(フッター背景) */
 	--gold: #b58e3e;        /* アクセント(金) */
 	--sakura: #e8b4bc;      /* さしいろ(桜) */
 	--line: #ddd5c8;        /* 罫線 */
@@ -101,21 +101,24 @@ small { font-size: 0.75em; color: #8a8378; }
 /* =========================
    メインビジュアル
    ========================= */
-.hero {
+/* 帯の背景画像:差し替えるときは img/hero-bg.jpg を上書き
+   (白い半透明を重ねて文字を読みやすくしている) */
+.hero,
+.page-hero {
 	background:
-		radial-gradient(ellipse at 20% 120%, rgba(232, 180, 188, 0.25), transparent 55%),
-		radial-gradient(ellipse at 85% -20%, rgba(181, 142, 62, 0.28), transparent 55%),
-		linear-gradient(160deg, var(--navy-deep), var(--navy));
-	color: #f5f0e6;
+		linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)),
+		url("../img/hero-bg.jpg") center / cover no-repeat;
+	color: var(--navy-deep);
 	text-align: center;
 	padding: 56px 24px 48px;
+	border-bottom: 1px solid var(--line);
 }
 
 .hero-org {
 	font-size: clamp(1.25rem, 3.6vw, 1.7rem);
 	letter-spacing: 0.3em;
 	text-indent: 0.3em;
-	color: #e9e3d5;
+	color: var(--navy);
 	margin-bottom: 0.3em;
 }
 
@@ -138,7 +141,7 @@ small { font-size: 0.75em; color: #8a8378; }
 .hero-date .num {
 	font-family: var(--latin);
 	font-size: 1.35em;
-	color: #f0dfb8;
+	color: #8a6a24;
 	padding: 0 0.08em;
 }
 
@@ -148,17 +151,10 @@ small { font-size: 0.75em; color: #8a8378; }
 	margin-top: 0.4em;
 	font-size: clamp(1rem, 2.5vw, 1.2rem);
 	letter-spacing: 0.2em;
-	color: #d8d2c4;
+	color: var(--navy);
 }
 
-/* 下層ページの小さいヒーロー */
-.page-hero {
-	background: linear-gradient(160deg, var(--navy-deep), var(--navy));
-	color: #f5f0e6;
-	text-align: center;
-	padding: 56px 24px 48px;
-}
-
+/* 下層ページの小さいヒーロー(背景は .hero と共通) */
 .page-title {
 	font-size: clamp(1.6rem, 4vw, 2.2rem);
 	font-weight: 500;
